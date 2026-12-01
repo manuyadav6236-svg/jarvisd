@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jarvis</string>
+    <string name="settings_title">Jarvis Settings</string>
+
+    <string name="status_idle">Standing by</string>
+    <string name="status_wake_listening">Listening for \"%1$s\"</string>
+    <string name="status_command_listening">Listening… Speak now</string>
+    <string name="status_thinking">Thinking…</string>
+    <string name="status_speaking">Speaking…</string>
+    <string name="status_error">Attention needed</string>
+
+    <string name="wake_toggle_on">Wake Word: ON</string>
+    <string name="wake_toggle_off">Wake Word: OFF</string>
+
+    <string name="input_hint">Ask Jarvis anything…</string>
+    <string name="send_cd">Send message</string>
+    <string name="mic_cd">Tap to speak</string>
+    <string name="settings_cd">Open settings</string>
+    <string name="clear_chat_cd">Clear conversation</string>
+
+    <string name="chip_flashlight">Flashlight on</string>
+    <string name="chip_reminder">Remind me in 10 min</string>
+    <string name="chip_search">Search latest tech news</string>
+    <string name="chip_battery">Battery status</string>
+
+    <string name="api_key_missing_banner">Gemini API key not configured. Tap Settings to add your key.</string>
+    <string name="permission_audio_rationale">Jarvis needs microphone access for real-time speech recognition and the \"Hey Jarvis\" wake-word service.</string>
+    <string name="permission_notif_rationale">Notification permission is needed to keep the background wake-word service active and deliver reminders.</string>
+
+    <string name="notif_channel_service_name">Jarvis Voice Listener</string>
+    <string name="notif_channel_service_desc">Persistent notification while Jarvis listens for the wake word</string>
+    <string name="notif_channel_reminders_name">Jarvis Reminders</string>
+    <string name="notif_channel_reminders_desc">Scheduled voice reminders from Jarvis</string>
+
+    <string name="notif_action_talk">Talk Now</string>
+    <string name="notif_action_pause">Pause</string>
+    <string name="notif_action_resume">Resume</string>
+    <string name="notif_action_stop">Stop</string>
+
+    <string name="default_system_persona">You are J.A.R.V.I.S. (Just A Rather Very Intelligent System), a calm, witty, highly capable voice-activated Android assistant. Keep spoken answers concise, clear, and conversational without excessive markdown formatting. When the user asks to control the phone, set reminders, or look up current facts or web information, use your provided tools immediately rather than guessing.</string>
+</resources>

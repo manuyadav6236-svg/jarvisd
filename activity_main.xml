@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/jarvis_bg"
+    tools:context=".ui.MainActivity">
+
+    <!-- Top App Bar -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvAppTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.12"
+                android:text="J.A.R.V.I.S."
+                android:textColor="@color/jarvis_cyan"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStatusSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/status_idle"
+                android:textColor="@color/jarvis_text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipWakeWord"
+            style="@style/Widget.Material3.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:checkable="true"
+            android:text="@string/wake_toggle_off"
+            android:textColor="@color/jarvis_text_primary"
+            android:textSize="12sp"
+            app:chipBackgroundColor="@color/jarvis_surface_elevated"
+            app:chipStrokeColor="@color/jarvis_cyan"
+            app:chipStrokeWidth="1dp" />
+
+        <ImageButton
+            android:id="@+id/btnClearChat"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/clear_chat_cd"
+            android:padding="8dp"
+            android:src="@drawable/ic_delete_sweep"
+            app:tint="@color/jarvis_text_secondary" />
+
+        <ImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/settings_cd"
+            android:padding="8dp"
+            android:src="@drawable/ic_settings"
+            app:tint="@color/jarvis_text_primary" />
+    </LinearLayout>
+
+    <!-- Missing API Key Banner -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardApiKeyBanner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="4dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="#2A1F0D"
+        app:cardCornerRadius="12dp"
+        app:strokeColor="@color/jarvis_amber"
+        app:strokeWidth="1dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar"
+        tools:visibility="visible">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp"
+            android:text="@string/api_key_missing_banner"
+            android:textColor="@color/jarvis_amber"
+            android:textSize="13sp" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Voice Orb + Live Transcript Stage -->
+    <LinearLayout
+        android:id="@+id/voiceStage"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardApiKeyBanner">
+
+        <com.jarvis.assistant.ui.VoiceOrbView
+            android:id="@+id/voiceOrb"
+            android:layout_width="136dp"
+            android:layout_height="136dp"
+            android:contentDescription="@string/mic_cd" />
+
+        <TextView
+            android:id="@+id/tvLiveTranscript"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_status_pill"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="2"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="8dp"
+            android:textColor="@color/jarvis_text_primary"
+            android:textSize="13sp"
+            android:visibility="gone"
+            tools:text="Turn on the flashlight and remind me in 10 minutes..."
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <!-- Conversation RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvMessages"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintBottom_toTopOf="@id/suggestionScroll"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/voiceStage"
+        tools:listitem="@layout/item_message_assistant" />
+
+    <!-- Quick Suggestions -->
+    <HorizontalScrollView
+        android:id="@+id/suggestionScroll"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="4dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/bottomInputBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupSuggestions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:singleLine="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSuggestFlashlight"
+                style="@style/Widget.Material3.Chip.Assist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/chip_flashlight"
+                android:textColor="@color/jarvis_text_secondary"
+                app:chipBackgroundColor="@color/jarvis_surface"
+                app:chipStrokeColor="@color/jarvis_border" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSuggestReminder"
+                style="@style/Widget.Material3.Chip.Assist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/chip_reminder"
+                android:textColor="@color/jarvis_text_secondary"
+                app:chipBackgroundColor="@color/jarvis_surface"
+                app:chipStrokeColor="@color/jarvis_border" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSuggestSearch"
+                style="@style/Widget.Material3.Chip.Assist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/chip_search"
+                android:textColor="@color/jarvis_text_secondary"
+                app:chipBackgroundColor="@color/jarvis_surface"
+                app:chipStrokeColor="@color/jarvis_border" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSuggestBattery"
+                style="@style/Widget.Material3.Chip.Assist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/chip_battery"
+                android:textColor="@color/jarvis_text_secondary"
+                app:chipBackgroundColor="@color/jarvis_surface"
+                app:chipStrokeColor="@color/jarvis_border" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <!-- Bottom Input Bar + Push-to-Talk Mic -->
+    <LinearLayout
+        android:id="@+id/bottomInputBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/jarvis_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilMessage"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            app:boxBackgroundColor="@color/jarvis_bg"
+            app:boxCornerRadiusBottomEnd="24dp"
+            app:boxCornerRadiusBottomStart="24dp"
+            app:boxCornerRadiusTopEnd="24dp"
+            app:boxCornerRadiusTopStart="24dp"
+            app:boxStrokeColor="@color/jarvis_border"
+            app:hintEnabled="false">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/input_hint"
+                android:imeOptions="actionSend"
+                android:inputType="textCapSentences"
+                android:maxLines="3"
+                android:paddingVertical="10dp"
+                android:textColor="@color/jarvis_text_primary"
+                android:textColorHint="@color/jarvis_text_muted"
+                android:textSize="14sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSend"
+            style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="@string/send_cd"
+            app:backgroundTint="@color/jarvis_surface_elevated"
+            app:icon="@drawable/ic_send"
+            app:iconTint="@color/jarvis_cyan" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabMic"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/mic_cd"
+            app:backgroundTint="@color/jarvis_cyan"
+            app:fabSize="normal"
+            app:srcCompat="@drawable/ic_mic"
+            app:tint="@color/jarvis_bg" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
